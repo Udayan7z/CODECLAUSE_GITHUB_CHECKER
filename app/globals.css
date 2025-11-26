@@ -1,0 +1,283 @@
+/* ✅ Import Tailwind base layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =======================
+   🎨 CSS Variables
+======================= */
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+  --primary: #2563eb;
+  --secondary: #f9fafb;
+  --border-color: #e5e7eb;
+  --accent: #3b82f6;
+  --muted: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #e5e7eb;
+    --secondary: #1f2937;
+    --border-color: #374151;
+    --muted: #9ca3af;
+  }
+}
+
+/* =======================
+   🔧 Global Reset
+======================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+}
+
+/* =======================
+   🧭 Layout
+======================= */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+/* Header */
+.site-header {
+  background-color: var(--secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+}
+
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+nav a {
+  color: var(--foreground);
+  text-decoration: none;
+  margin-left: 1rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--secondary);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* =======================
+   🔍 Search Bar
+======================= */
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--secondary);
+  color: var(--foreground);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-bar input:focus {
+  border-color: var(--accent);
+  background-color: var(--background);
+}
+
+.search-bar button {
+  padding: 0.75rem 1.25rem;
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-bar button:hover {
+  background-color: #1d4ed8;
+}
+
+/* =======================
+   🪪 Cards (Generic)
+======================= */
+.card {
+  background-color: var(--secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card.small {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* =======================
+   📦 Repo Card
+======================= */
+.repo-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.repo-card p {
+  font-size: 0.95rem;
+  color: var(--foreground);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.repo-card .row {
+  display: flex;
+  gap: 1rem;
+  color: var(--muted);
+}
+
+/* =======================
+   👤 Profile Card
+======================= */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.profile-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+
+.profile-card h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.profile-card p {
+  font-size: 0.95rem;
+  color: var(--foreground);
+  margin-bottom: 0.25rem;
+}
+
+.profile-card a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.profile-card a:hover {
+  text-decoration: underline;
+}
+
+/* =======================
+   🏷️ Utility Classes
+======================= */
+.small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.badge {
+  background-color: var(--border-color);
+  color: var(--foreground);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.link {
+  color: var(--accent);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* =======================
+   📱 Responsive
+======================= */
+@media (max-width: 640px) {
+  .profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar button {
+    width: 100%;
+  }
+}
